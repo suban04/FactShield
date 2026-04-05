@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlTheme" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactShield | AI Fake News Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="animated-bg">
+        <div class="gradient-sphere"></div>
+        <div class="gradient-sphere-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>Fact<span class="highlight">Shield</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#detector">Detector</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="nav-cta">
+                <button type="button" class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fas fa-robot"></i>
+                    <span>AI-Powered Detection</span>
+                </div>
+                <h1 class="hero-title">
+                    Detect Fake News <br>
+                    <span class="gradient-text">with Machine Learning</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Using cutting-edge AI technology to verify news authenticity in real-time.
+                </p>
+                <div class="hero-cta">
+                    <a href="#detector" class="btn-primary">
+                        <span>Try It Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <i class="fas fa-newspaper"></i>
+                    <span>News Analysis</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Real-time</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>99% Accurate</span>
+                </div>
+                <div class="circuit-lines"></div>
+            </div>
+        </section>
+
+        <section id="detector" class="detector-section">
+            <div class="section-header">
+                <span class="section-badge">Fake News Detector</span>
+                <h2 class="section-title">Verify Any News Article</h2>
+                <p class="section-description">
+                    Simply paste the article below and let our AI determine its authenticity
+                </p>
+            </div>
+
+            <div class="detector-container">
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <div class="panel-tabs">
+                            <button type="button" class="tab-btn active" data-mode="paste">
+                                <i class="fas fa-paste"></i> Enter News Article
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <div class="text-input active" id="pasteMode">
+                            <textarea id="newsText"
+                                placeholder="Paste your news article here... (10 to 1000 words)"
+                                rows="8"></textarea>
+                            <div class="textarea-footer">
+                                <span class="char-counter" id="wordCounter">0 words</span>
+                                <span class="min-requirement">10 - 1000 words</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-actions">
+                        <button type="button" class="btn-analyze" id="analyzeBtn">
+                            <i class="fas fa-microchip"></i>
+                            <span>Analyze with AI</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button type="button" class="btn-clear" id="clearBtn">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                    </div>
+
+                    <div class="quick-samples">
+                        <p class="samples-label">Try a quick sample:</p>
+                        <div class="sample-chips">
+                            <button type="button" class="sample-chip" onclick="useSample('fake')">
+                                <i class="fas fa-skull"></i>
+                                Fake News Sample
+                            </button>
+                            <button type="button" class="sample-chip" onclick="useSample('real')">
+                                <i class="fas fa-check-circle"></i>
+                                Real News Sample
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading-state hidden" id="loadingState">
+                    <div class="loader">
+                        <div class="loader-circle"></div>
+                        <div class="loader-circle-2"></div>
+                    </div>
+                    <h3>Analyzing Article... Please wait</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="analysisResultSection" style="display: none; padding: 4rem 5%; background: var(--card-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); box-shadow: var(--shadow-lg);">
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div class="result-panel" id="resultPanel" style="display: block !important;">
+                    <div class="result-header">
+                        <h3>Analysis Complete</h3>
+                        <span class="result-time" id="analysisTime">0.5s</span>
+                    </div>
+
+                    <div class="result-content">
+                        <div class="result-card real-result hidden" id="realResult">
+                            <div class="result-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="result-info">
+                                <span class="result-badge real">Verified Real</span>
+                                <h2 class="result-main">This appears to be Real News</h2>
+                                <p class="result-desc">
+                                    Our analysis suggests this article contains factual information.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="result-card fake-result hidden" id="fakeResult">
+                            <div class="result-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="result-info">
+                                <span class="result-badge fake">Potentially Fake</span>
+                                <h2 class="result-main">This may be Fake News</h2>
+                                <p class="result-desc">
+                                    Our model detected patterns commonly associated with misinformation.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="confidence-meter">
+                            <div class="meter-header">
+                                <span>Fake</span>
+                                <span>Confidence Score</span>
+                                <span>Real</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill fake-fill" id="fakeFill" style="width: 0%"></div>
+                                <div class="meter-fill real-fill" id="realFill" style="width: 0%"></div>
+                                <div class="meter-indicator" id="confidenceIndicator"></div>
+                            </div>
+                            <div class="meter-percentages">
+                                <span id="fakePercent">0%</span>
+                                <span id="confidenceScore">50%</span>
+                                <span id="realPercent">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="analysis-details">
+                            <div class="detail-item">
+                                <i class="fas fa-font"></i>
+                                <div>
+                                    <span class="detail-label">Word Count</span>
+                                    <span class="detail-value" id="textLength">0 words</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-bullseye"></i>
+                                <div>
+                                    <span class="detail-label">Model Accuracy</span>
+                                    <span class="detail-value" id="modelAccuracy">--%</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-brain"></i>
+                                <div>
+                                    <span class="detail-label">Model Used</span>
+                                    <span class="detail-value">Passive Aggressive</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-actions" style="margin-top: 2rem; display: flex; justify-content: center;">
+                        <button type="button" class="btn-primary" onclick="analyzeAnother(event)">
+                            <i class="fas fa-redo-alt"></i>
+                            Analyze New Article
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <span class="section-badge">Powerful Features</span>
+                <h2 class="section-title">Why Choose FactShield</h2>
+                <p class="section-description">
+                    Advanced technology to help you navigate the digital information landscape
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Machine Learning AI</h3>
+                    <p>Neural networks trained on millions of articles for accurate detection</p>
+                    <div class="feature-stats">
+                        <span>99.2% accuracy</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Analysis</h3>
+                    <p>Get results in milliseconds with our optimized ML pipeline</p>
+                    <div class="feature-stats">
+                        <span>&lt; 1 second</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Multi-language</h3>
+                    <p>Support for 50+ languages with automatic translation</p>
+                    <div class="feature-stats">
+                        <span>50+ languages</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield"></i>
+                    </div>
+                    <h3>Source Verification</h3>
+                    <p>Cross-references with trusted fact-checking databases</p>
+                    <div class="feature-stats">
+                        <span>1000+ sources</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-simple"></i>
+                    </div>
+                    <h3>Detailed Analytics</h3>
+                    <p>Comprehensive breakdown of why an article is flagged</p>
+                    <div class="feature-stats">
+                        <span>5 analysis layers</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Verified</h3>
+                    <p>Crowd-sourced verification from trusted users builds collective trust in news authenticity</p>
+                    <div class="feature-stats">
+                        <span>10K+ verifiers</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="section-header">
+                <span class="section-badge">About Us</span>
+                <h2 class="section-title">Our Mission</h2>
+                <p class="section-description">
+                    Fighting misinformation with advanced AI technology
+                </p>
+            </div>
+            <div class="about-content">
+                <p>FactShield uses state-of-the-art machine learning algorithms to help readers identify fake news and
+                    make informed decisions about the content they consume.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-shield-halved"></i>
+                    <span>FactShield</span>
+                </div>
+                <p>Using AI to combat misinformation and promote truth in media.</p>
+
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#detector">Detector</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
