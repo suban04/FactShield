@@ -1,4 +1,6 @@
+
 const API_BASE_URL = 'http://localhost:5000';
+
 
 const newsText = document.getElementById('newsText');
 const analyzeBtn = document.getElementById('analyzeBtn');
