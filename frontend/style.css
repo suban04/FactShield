@@ -793,7 +793,7 @@ textarea:focus,
 }
 
 .fake-fill {
-    background: linear-gradient(90deg, #ef4444, #f87171);
+    background: linear-gradient(90deg, #ff2121, #f87171);
 }
 
 .real-fill {
